@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>JOBPROMO Login</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;padding:25px}
+.box{background:#1e293b;padding:25px;border-radius:15px}
+button{background:#229ed9;color:white;border:0;padding:15px;width:100%;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>JOBPROMO</h2>
+<p>Hubungkan akun Telegram</p>
+<button onclick="login()">LOGIN TELEGRAM</button>
+<p id="status"></p>
+</div>
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+function login(){
+document.getElementById('status').innerText=
+'Web App terbuka. Login resmi Telegram perlu dikonfigurasi.';
+}
+</script>
+</body>
+</html>
