@@ -1,0 +1,18 @@
+name: Deploy JOBPROMO to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          projectName: jobpromo-connect
+          directory: webapp_upload
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
